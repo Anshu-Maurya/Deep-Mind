@@ -161,9 +161,12 @@ Add the required configuration:
 DEBUG=True
 SECRET_KEY=your_django_secret_key
 GEMINI_API_KEY=your_gemini_api_key
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE_NAME
 ```
 
 Replace the example values with your own credentials.
+`DATABASE_URL` is used when configured; without it, the backend uses a local SQLite database.
+Set `DATABASE_URL` in your hosting provider's environment settings when deploying with PostgreSQL.
 
 **Important:** Never upload your `.env` file or API keys to GitHub.
 
@@ -289,4 +292,3 @@ After placing the documents, run the document loader and embedding generation pr
 **Anshu Maurya**
 
 GitHub: [https://github.com/Anshu-Maurya](https://github.com/Anshu-Maurya)
-
