@@ -5,14 +5,16 @@ from django.core.management.base import BaseCommand
 from rag import vector_store
 from rag.chunking.text_spliter import split_text
 from rag.embedding.embedder import create_embeddings
-from rag.loading.pdf_loader import PDF_FOLDER, load_pdfs
+# from rag.loading.pdf_loader import PDF_FOLDER, load_pdfs
 
+from rag.loading.pdf_loader import load_pdfs   # PDF_FOLDER removed (Supabase loader)
 
 class Command(BaseCommand):
-    help = "Index internal PDFs from rag/documents/ into ChromaDB."
+    # help = "Index internal PDFs from rag/documents/ into ChromaDB."
+    help = "Index TXT documents from Supabase Storage into ChromaDB."
 
     def handle(self, *args, **options):
-        self.stdout.write(f"Scanning PDFs in: {PDF_FOLDER}")
+        self.stdout.write("Fetching TXT files from Supabase Storage...")
         pages = load_pdfs()
         if not pages:
             self.stdout.write(self.style.WARNING("No readable PDF pages found."))
