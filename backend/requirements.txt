@@ -8,3 +8,4 @@ google-genai
 chromadb
 sentence-transformers
 supabase
+pypdf
